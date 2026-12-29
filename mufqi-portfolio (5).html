@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mufqi | Portfolio</title>
+<style>
+/* ===== WARNA: ganti di sini ===== */
+:root{--hitam:#05030f;--kartu:#151030;--putih:#fbfaff;--oranye:#ffb45e;--biru:#8fb6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.7;background:var(--hitam);color:#e9e6f5}
+a{color:inherit;text-decoration:none}
+
+/* Menu atas */
+nav{position:fixed;top:0;width:100%;z-index:9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 6%;background:rgba(5,3,15,.92)}
+.logo b{display:inline-block;background:var(--oranye);color:#1b0f00;border-radius:10px;padding:2px 10px;margin-right:10px}
+.menu{display:flex;gap:28px}
+.menu a:hover{color:var(--oranye)}
+#tombolMenu{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+@media(max-width:700px){
+  #tombolMenu{display:block}
+  .menu{display:none;width:100%;flex-direction:column;gap:10px;padding-top:12px}
+  .menu.buka{display:flex}
+}
+
+/* Bagian halaman */
+section{padding:90px 6%;text-align:center}
+h2{font-size:2.2rem}
+.sub{margin-bottom:35px;opacity:.75}
+.btn{display:inline-block;margin:8px;padding:12px 26px;border-radius:50px;background:var(--oranye);color:#1b0f00;font-weight:600}
+.btn.sosmed{color:#fff;min-width:160px}
+.btn.garis{background:none;border:2px solid var(--biru);color:#fff}
+
+/* Beranda: lubang hitam */
+#beranda{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#beranda{position:relative;overflow:hidden;justify-content:flex-end}
+#bintang{position:absolute;inset:0;width:100%;height:100%}
+#beranda>:not(canvas){position:relative;text-shadow:0 0 12px #000}
+#beranda .btn{text-shadow:none}
+#latar{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#putih{display:block;width:100%;height:340px;margin-bottom:30px}
+h1{font-size:clamp(3rem,13vw,6rem);line-height:1.1}
+h3{margin-bottom:10px}
+
+/* Kartu */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;max-width:950px;margin:auto;text-align:left}
+.kartu{background:var(--kartu);border:1px solid #ffffff22;border-radius:18px;padding:26px;transition:.3s}
+.kartu:hover{transform:translateY(-6px);border-color:var(--oranye)}
+.ikon{font-size:2rem}
+
+/* Bar kemampuan */
+.skill{margin-bottom:14px}
+.skill span{float:right}
+.bar{clear:both;height:8px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oranye),var(--biru));transition:width 1.5s}
+
+/* Kontak: lubang putih */
+#kontak{background:linear-gradient(transparent,#2a2560 180px,#fbfaff 400px);color:#17132b}
+#kontak .garis{color:#17132b}
+footer{background:var(--putih);color:#17132b;text-align:center;padding:20px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#05210f;font-weight:700;padding:14px 18px;border-radius:50px;box-shadow:0 4px 15px #0006}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="latar" aria-hidden="true"></canvas>
+
+<nav>
+  <a class="logo" href="#beranda"><b>M</b>Mufqi</a>
+  <button id="tombolMenu" aria-label="Buka menu">☰</button>
+  <div class="menu">
+    <a href="#beranda">Beranda</a>
+    <a href="#tentang">Tentang Saya</a>
+    <a href="#karya">Karya</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</nav>
+
+<!-- ===== BERANDA ===== -->
+<section id="beranda">
+  <!-- Animasi lubang hitam -->
+  <canvas id="bintang" aria-hidden="true"></canvas>
+  <p>Halo, selamat datang!</p>
+  <h1>Mufqi.</h1>
+  <h3>Pemula yang sangat haus akan ilmu</h3>
+  <p class="sub">Di sini saya mencatat siapa diri saya.</p>
+  <div><a class="btn" href="#karya">Lihat Karya</a><a class="btn garis" href="#tentang">Siapa Saya</a></div>
+</section>
+
+<!-- ===== TENTANG SAYA (ganti teks dan angka) ===== -->
+<section id="tentang">
+  <h2>Siapa Saya?</h2>
+  <p class="sub">Sedikit cerita tentang diri saya.</p>
+  <div class="grid">
+    <div class="kartu">
+      <h3>Cerita Singkat</h3>
+      <p>saya adalah seorang mahasiswa yang ingin mengejar ilmu saya ingin banyak tau tentang percodingan, seperti kebanyakan pria saya juga suka bermain game, seperti banyak manusia impian saya ingin membahagiakan orang-orang yang penting bagi saya .</p>
+    </div>
+    <div class="kartu">
+      <h3>Kemampuan</h3>
+      <!-- Ubah angka di data-nilai dan di dalam span -->
+      <div class="skill">HTML <span>20%</span><div class="bar"><i data-nilai="20"></i></div></div>
+      <div class="skill">CSS <span>10%</span><div class="bar"><i data-nilai="10"></i></div></div>
+      <div class="skill">JavaScript <span>10%</span><div class="bar"><i data-nilai="10"></i></div></div>
+      <div class="skill">Microsoft Word <span>60%</span><div class="bar"><i data-nilai="60"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KARYA ===== -->
+<section id="karya">
+  <h2>Karya</h2>
+  <p class="sub">Hal-hal yang sudah dan akan saya buat.</p>
+  <div class="grid">
+    <div class="kartu"><div class="ikon">🌌</div><h3>Website Profil</h3><p>Portfolio bertema lubang hitam dan lubang putih.</p></div>
+    <div class="kartu"><div class="ikon">💡</div><h3>Karya Kedua</h3><p>membuat sistem peminjaman dan pengembalian buku perpustakaan.</p></div>
+    <div class="kartu"><div class="ikon">🎯</div><h3>Karya Ketiga</h3><p>menentukan hasil ganjil genap dengan c++.</p></div>
+  </div>
+</section>
+
+<!-- ===== KONTAK (ganti email dan nomor) ===== -->
+<section id="kontak">
+  <canvas id="putih" aria-hidden="true"></canvas>
+  <h2>Ayo Terhubung</h2>
+  <p class="sub">Saya senang berkenalan dan belajar bersama.</p>
+  <!-- GANTI mufqi07 dengan username TikTok (tanpa @) -->
+  <a class="btn sosmed" style="background:#000" href="https://www.tiktok.com/@mufqi07" target="_blank" rel="noopener">TikTok</a>
+  <!-- GANTI 62XXXXXXXXXX dengan nomor WA (awali 62, tanpa angka 0) -->
+  <a class="btn sosmed" style="background:#0b6b3a" href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+  <!-- GANTI muhammadmufqi07@gmail.com dengan alamat Gmail -->
+  <a class="btn sosmed" style="background:#c5221f" href="https://mail.google.com/mail/?view=cm&fs=1&to=muhammadmufqi07@gmail.com" target="_blank" rel="noopener">Gmail</a>
+</section>
+
+<footer>© 2026 <b>Mufqi</b><br>Dibuat sambil belajar.</footer>
+<a class="wa" href="https://wa.me/62XXXXXXXXXX">WA</a>
+
+<script>
+// Menu di HP
+const menu = document.querySelector('.menu');
+document.getElementById('tombolMenu').onclick = () => menu.classList.toggle('buka');
+menu.onclick = () => menu.classList.remove('buka');
+
+// Bar kemampuan bergerak saat terlihat
+document.querySelectorAll('.bar').forEach(bar => {
+  new IntersectionObserver(([d]) => {
+    if (d.isIntersecting) bar.firstElementChild.style.width = bar.firstElementChild.dataset.nilai + '%';
+  }).observe(bar);
+});
+
+// ===== ANIMASI: lubang hitam, lubang putih, galaksi, retakan dimensi =====
+const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const kanvas = id => document.getElementById(id);
+const L = kanvas('latar'), H = kanvas('bintang'), P = kanvas('putih');
+const acak = (a, b) => a + Math.random() * (b - a);
+
+function ukur(){
+  for (const c of [L, H, P]) { c.width = c.clientWidth; c.height = c.clientHeight; }
+  nebula = buatNebula(L.width || 1, L.height || 1);
+}
+
+// Galaksi spiral
+const galaksi = Array.from({length: 1100}, (_, i) => {
+  const r = Math.pow(Math.random(), .7);
+  return {r, a: (i % 3) * 2.094 + r * 5 + acak(-.4, .4), s: acak(.6, 2)};
+});
+
+// Sobekan nebula di pinggir layar
+const LEBAR_SOBEKAN = .10;   // perbesar angka ini kalau mau lebih lebar
+
+function sobek(a, b, goyang){          // membuat garis tepi yang tidak rata
+  if (goyang < 3) return [a];
+  const tengah = [(a[0]+b[0])/2 + acak(-goyang, goyang), (a[1]+b[1])/2 + acak(-goyang, goyang)*.4];
+  return [...sobek(a, tengah, goyang*.56), ...sobek(tengah, b, goyang*.56)];
+}
+
+function buatNebula(w, h){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  const u = Math.max(30, w * (w > 900 ? LEBAR_SOBEKAN : .07));
+  for (const kanan of [0, 1]) {
+    x.save();
+    if (kanan) { x.translate(w, h); x.rotate(Math.PI); }   // sisi kanan dicerminkan
+    const atas = [u*.2, -20], tengah = [u, h*.55], bawah = [u*.4, h+20];
+    const tepi = [...sobek(atas, tengah, u*.55), ...sobek(tengah, bawah, u*.55), bawah];
+    const garis = () => { x.beginPath(); tepi.forEach(t => x.lineTo(...t)); };
+
+    garis(); x.lineTo(-20, h+20); x.lineTo(-20, -20); x.closePath();
+    const isi = x.createLinearGradient(0, 0, u, 0);
+    isi.addColorStop(0, '#05041a'); isi.addColorStop(.6, '#17127a'); isi.addColorStop(1, '#2b4cff');
+    x.fillStyle = isi; x.fill();
+
+    x.save(); x.clip();
+    for (let i = 0; i < 14; i++) {        // awan warna
+      const px = acak(0, u), py = acak(0, h), r = acak(u*.3, u*.8);
+      const g = x.createRadialGradient(px, py, 0, px, py, r);
+      g.addColorStop(0, ['#2f8cff99','#7b2ff799','#d01fa866'][i%3]); g.addColorStop(1, 'transparent');
+      x.fillStyle = g; x.fillRect(px-r, py-r, r*2, r*2);
+    }
+    x.restore();
+
+    for (const [warna, tebal, blur] of [['#a21caf',9,30], ['#ff3db8',3,18], ['#ffc4f1',1,6]]) {
+      garis(); x.strokeStyle = warna; x.lineWidth = tebal; x.shadowColor = warna; x.shadowBlur = blur; x.stroke();
+    }
+    x.shadowColor = '#6fd0ff'; x.shadowBlur = 10;
+    for (let i = 0; i < 90; i++) {        // bintang
+      x.fillStyle = '#fff'; x.fillRect(acak(0, u), acak(0, h), acak(.6, 2), acak(.6, 2));
+    }
+    for (let i = 0; i < 4; i++) {         // bola-bola
+      const px = acak(u*.15, u*.6), py = acak(h*.1, h*.9), r = acak(4, u*.09);
+      const g = x.createRadialGradient(px, py, 0, px, py, r);
+      g.addColorStop(0, '#5ec8ff'); g.addColorStop(.5, '#0b0b3b'); g.addColorStop(1, '#3b5bff');
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 6.3); x.fill();
+    }
+    x.restore();
+  }
+  return c;
+}
+let nebula;
+
+function gambarLatar(t){
+  const x = L.getContext('2d'), w = L.width, h = L.height;
+  x.clearRect(0, 0, w, h);
+  const R = Math.max(w, h) * .45;
+  for (const p of galaksi) {
+    const a = p.a + t * .06;
+    x.fillStyle = p.r < .25 ? '#ffe3c2' : p.r < .6 ? '#c9a7ff' : '#8fb6ff';
+    x.globalAlpha = .75 - p.r * .4;
+    x.fillRect(w/2 + Math.cos(a) * p.r * R, h/2 + Math.sin(a) * p.r * R * .55, p.s, p.s);
+  }
+  x.globalAlpha = .82 + .18 * Math.sin(t * 1.2);    // denyut pelan
+  x.drawImage(nebula, 0, 0);
+  x.globalAlpha = 1; x.shadowBlur = 0;
+}
+
+// Cincin partikel
+const cincin = Array.from({length: 1400}, () => ({r: acak(1.35, 3.1), a: acak(0, 6.28), s: acak(.7, 2.2)}));
+
+function lubang(c, t, terang){
+  const x = c.getContext('2d'), w = c.width, h = c.height;
+  x.clearRect(0, 0, w, h);
+  const cx = w/2, cy = terang ? h*.5 : h*.34;
+  const R = Math.min(w * .13, terang ? 55 : 80);
+  const warna = terang ? ['#ffffff','#dce8ff','#8fb6ff'] : ['#fff1d6','#ffb45e','#d9582b'];
+
+  const piringan = depan => {
+    for (const p of cincin) {
+      // lubang hitam menyedot, lubang putih memancar
+      const r = terang ? 1.35 + ((p.r - 1.35 + t*.35) % 1.75) : p.r;
+      const a = p.a + t * 1.6 / r;
+      if ((Math.sin(a) > 0) !== depan) continue;
+      x.fillStyle = warna[r < 1.8 ? 0 : r < 2.4 ? 1 : 2];
+      x.fillRect(cx + Math.cos(a)*r*R, cy + Math.sin(a)*r*R*.24, p.s*1.6, p.s);
+    }
+  };
+
+  piringan(false);
+  x.shadowColor = warna[1]; x.shadowBlur = 30; x.strokeStyle = warna[1];
+  x.lineWidth = R * .22;                       // lengkungan cahaya di atas dan bawah
+  x.beginPath(); x.arc(cx, cy, R*1.22, 0, 6.3); x.stroke();
+  x.fillStyle = terang ? '#fff' : '#000';
+  x.shadowBlur = terang ? 70 : 20;
+  x.beginPath(); x.arc(cx, cy, R, 0, 6.3); x.fill();
+  x.lineWidth = 2; x.strokeStyle = warna[0]; x.stroke();
+  x.shadowBlur = 0;
+  piringan(true);
+}
+
+// Lubang hitam dengan pusaran miring
+const MIRING = -0.75;   // kemiringan pusaran
+const pusaran = Array.from({length: 2200}, (_, i) => {
+  const r = 1.05 + Math.pow(Math.random(), 1.4) * 2.1;
+  return {r, a: acak(0, 6.28), panjang: acak(.04, .22), tebal: acak(.6, 3),
+          warna: i % 11 === 0 ? '#02010a'                       // serpihan gelap
+               : r < 1.6 ? ['#e8f6ff','#5ec8ff','#2f7bff'][i%3]
+               : r < 2.3 ? ['#2f7bff','#1b3fd1','#7fb4ff'][i%3]
+               : ['#ff9a5a','#ffd0b0','#7b3fd6'][i%3]};
+});
+
+function lubangHitam(c, t){
+  const x = c.getContext('2d'), w = c.width, h = c.height;
+  x.clearRect(0, 0, w, h);
+  const R = Math.min(w * .17, h * .14, 115);
+  x.save();
+  x.translate(w/2, h * .34); x.rotate(MIRING);
+
+  const gambarPusaran = depan => {
+    for (const p of pusaran) {
+      const a = p.a + t * .7 / p.r;
+      if ((Math.sin(a) > 0) !== depan) continue;
+      x.strokeStyle = p.warna; x.lineWidth = p.tebal;
+      x.beginPath(); x.ellipse(0, 0, p.r*R*1.15, p.r*R*.62, 0, a, a + p.panjang); x.stroke();
+    }
+  };
+
+  const kabut = x.createRadialGradient(0, 0, R, 0, 0, R*3);
+  kabut.addColorStop(0, '#2f7bff88'); kabut.addColorStop(1, 'transparent');
+  x.fillStyle = kabut; x.beginPath(); x.ellipse(0, 0, R*3.4, R*2, 0, 0, 6.3); x.fill();
+
+  gambarPusaran(false);
+  const bola = x.createRadialGradient(R*.15, R*.15, R*.6, 0, 0, R);
+  bola.addColorStop(0, '#000'); bola.addColorStop(1, '#0b0c2a');
+  x.shadowColor = '#5ec8ff'; x.shadowBlur = 35;
+  x.fillStyle = bola; x.beginPath(); x.arc(0, 0, R, 0, 6.3); x.fill();
+  x.strokeStyle = '#9fd8ff'; x.lineWidth = 2.5;
+  x.beginPath(); x.arc(0, 0, R, 3.3, 5.6); x.stroke();     // kilau di tepi atas
+  x.shadowBlur = 0;
+  gambarPusaran(true);
+  x.restore();
+}
+
+function putar(ms){
+  const t = ms / 1000;
+  gambarLatar(t); lubangHitam(H, t); lubang(P, t, true);
+  if (!diam) requestAnimationFrame(putar);
+}
+ukur(); putar(0);
+let lebar = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lebar && diam) return;
+  lebar = innerWidth; ukur(); if (diam) putar(0);
+});
+</script>
+</body>
+</html>
